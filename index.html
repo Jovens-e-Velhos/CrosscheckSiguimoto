@@ -396,7 +396,7 @@ document.getElementById('processBtn').addEventListener('click', async () => {
     headerRow.eachCell((cell, colNumber) => {
       headerIdx[clean(cell.value)] = colNumber;
     });
-    const need = ['Full Name', 'E-mail', 'Líder Direto', 'Manager', 'Status'];
+    const need = ['Full Name', 'E-mail', 'Senior Team Lead', 'Manager', 'Status'];
     for (const h of need) {
       if (!headerIdx[h]) throw new Error(`Coluna "${h}" não encontrada na aba "${dsvSheetName}".`);
     }
@@ -417,7 +417,7 @@ document.getElementById('processBtn').addEventListener('click', async () => {
       dsvSub.push({
         fullName: row.getCell(headerIdx['Full Name']).value,
         emailClean: emailClean,
-        liderDireto: row.getCell(headerIdx['Líder Direto']).value,
+        liderDireto: row.getCell(headerIdx['Senior Team Lead']).value,
         manager: row.getCell(headerIdx['Manager']).value,
         obs: obs
       });
